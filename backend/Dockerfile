@@ -1,0 +1,12 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+RUN mkdir -p logs
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY src ./src
+
+EXPOSE 5000
+
+CMD ["node", "src/index.js"]
